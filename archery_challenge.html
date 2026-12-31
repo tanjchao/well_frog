@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>說文解圖｜井底之蛙｜古文神射手 V1.0</title>
+<style>
+:root{--bg1:#173b43;--bg2:#071e29;--cream:#f7ebce;--gold:#ffd96b;--ink:#36261b}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:#071b22}body{color:#fff3d4}.wrap{max-width:560px;min-height:100dvh;margin:auto;display:flex;flex-direction:column;background:linear-gradient(160deg,var(--bg1),var(--bg2) 72%);box-shadow:0 0 50px #0008;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.top{padding:10px 14px 8px;text-align:center}.eyebrow{color:#d8bf8b;font-size:11px;letter-spacing:.12em;font-weight:800}.top h1{margin:3px 0 2px;font-size:clamp(21px,5.6vw,29px)}.top p{margin:0;color:#bfd8cf;font-size:12px;line-height:1.55}.meta{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{border:1px solid #71958e;border-radius:999px;padding:5px 10px;color:#e8d8b6;background:#23484b;font-weight:800;font-size:12px}.mini{font-size:12px;color:#c5ddd5}.field{margin:2px 10px 0;position:relative;flex:1;min-height:345px;max-height:700px;border-radius:24px;overflow:hidden;touch-action:none;border:1px solid #7a927b;isolation:isolate;background:radial-gradient(ellipse at 50% 58%,#2c6360 0%,#173d45 45%,#0b2734 100%);box-shadow:inset 0 0 50px #04161eaa,0 8px 28px #0003}.field::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;background-image:radial-gradient(#ecd9ad 1px,transparent 1px);background-size:28px 33px}.field::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,#09262f99);pointer-events:none}.sentence-zone{position:absolute;z-index:5;top:18px;left:10px;right:10px;padding:14px 8px 12px;background:var(--cream);border-radius:18px;border:2px solid #be985f;box-shadow:0 5px 0 #765635,0 8px 24px #0006;text-align:center;overflow:hidden}.sentence-line{display:flex;justify-content:center;align-items:center;gap:0;white-space:nowrap;color:#3f2c21;font-weight:950;line-height:1.6;font-size:20px;width:100%}.sentence-line .char{display:inline-flex;justify-content:center;align-items:center;flex:0 0 auto}.sentence-line .blank{width:31px;height:36px;margin:0 1px;border:2px solid #b07b44;background:#fff9ee;border-radius:7px;color:#184e3d;box-shadow:inset 0 0 0 1px #efd3a3;transition:transform .1s,box-shadow .1s,background .1s,border-color .1s}.sentence-line .blank .num{font-size:14px;color:#b59677}.sentence-line .blank.aimed{border-color:#ffd34d;background:#fff1a6;box-shadow:0 0 0 3px #f1c0508c,0 0 16px #f3c454;transform:translateY(-2px)}.sentence-line .blank.filled{border-color:#4d9275;background:#d9ebd2;box-shadow:inset 0 0 0 1px #80b78f}.sentence-line .blank.wrong{animation:wrong .34s}.verse-caption{margin-top:6px;color:#786046;font-size:11px;font-weight:800}.field-label{position:absolute;top:126px;left:0;right:0;text-align:center;color:#c1ddd4;font-size:13px;font-weight:800;pointer-events:none;z-index:4}.field-label b{color:#ffe5a7}.status{position:absolute;top:152px;left:12px;right:12px;z-index:7;pointer-events:none;text-align:center;min-height:38px;color:#ffe6ab;font-size:14px;font-weight:900;text-shadow:0 2px 4px #000c}.status.good{color:#b8ffe1}.status.bad{color:#ffc5ba}.shot-layer{position:absolute;inset:0;z-index:8;pointer-events:none}.bow-wrap{position:absolute;left:50%;bottom:56px;width:220px;height:170px;transform:translateX(-50%);z-index:6;touch-action:none;cursor:grab}.bow-wrap.dragging{cursor:grabbing}.bow-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 8px #0009)}.touch-hit{fill:transparent;stroke:transparent;stroke-width:64;pointer-events:all}.power-panel{position:absolute;left:12px;right:12px;bottom:14px;z-index:7;display:flex;align-items:center;gap:9px;pointer-events:none}.power-panel span{font-size:11px;font-weight:900;white-space:nowrap;color:#f3dfbd}.meter{height:10px;flex:1;border:1px solid #c3ad77;border-radius:999px;background:#112c34;overflow:hidden;position:relative}.meter::after{content:"";position:absolute;left:35%;top:0;bottom:0;border-left:2px solid #fff1bc}.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ca7440,#ffca60,#f0ffb4);border-radius:999px;transition:width .05s}.bow-hint{position:absolute;left:10px;right:10px;bottom:36px;z-index:4;text-align:center;color:#d5e6d8;font-size:11px;pointer-events:none}.quiver-panel{padding:10px 12px 10px;flex-shrink:0}.quiver-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.quiver-heading strong{font-size:15px;color:#ffe6b1}.quiver-heading small{font-size:11px;color:#bfd7cc}.quiver{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.arrow-btn{position:relative;height:126px;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.arrow-btn svg{width:44px;height:102px;overflow:visible;filter:drop-shadow(0 3px 0 #6f5238)}.arrow-btn small{margin-top:2px;color:#b9d2c9;font-size:10px;font-weight:700}.arrow-btn.selected svg .ring{stroke:#ffef9a;stroke-width:3}.arrow-btn.selected svg .disc{fill:#1b4d57}.arrow-btn.selected svg{filter:drop-shadow(0 0 6px #f4ca64) drop-shadow(0 3px 0 #6f5238)}.arrow-btn.used{opacity:.3;pointer-events:none;filter:grayscale(.5)}.arrow-btn:focus-visible,.footer button:focus-visible{outline:3px solid #ffdc70;outline-offset:2px}.footer{padding:0 14px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-shrink:0}.footer button{background:#244e51;border:1px solid #8eb4a0;color:#f5e6c7;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer}.footer .note{font-size:11px;color:#afcbc4;text-align:right;line-height:1.5}.overlay{position:fixed;inset:0;background:#04161be0;z-index:30;display:none;align-items:center;justify-content:center;padding:22px}.overlay.show{display:flex}.result{width:min(400px,95vw);background:#fff1d6;color:#493324;border:3px solid #e7bd6b;border-radius:22px;padding:24px;text-align:center;box-shadow:0 20px 60px #0008}.result h2{margin:0 0 10px;font-size:25px}.result p{line-height:1.7;font-size:15px}.result button{background:#28574d;border:0;color:white;border-radius:10px;padding:12px 20px;font-weight:850;font-size:16px;cursor:pointer}@keyframes wrong{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}@keyframes stamp{0%{scale:1.6;opacity:.4}100%{scale:1;opacity:1}}.blank.filled{animation:stamp .3s}@media(max-height:740px){.field{min-height:305px}.bow-wrap{bottom:52px;width:206px;height:160px}.field-label{top:120px}.status{top:146px}.arrow-btn{height:118px}}@media(max-width:360px){.sentence-zone{left:6px;right:6px;padding:11px 4px 10px}.sentence-line .blank{width:28px;height:34px}.quiver{gap:5px}.arrow-btn{height:114px}.arrow-btn svg{width:40px;height:96px}}
+
+/* 古文神射手 V1.1：緊湊的手機射擊場，避免選箭後捲動找靶。 */
+.wrap{min-height:0}
+.top{padding:5px 9px 3px}
+.top .eyebrow{display:none}
+.top h1{margin:0 0 2px;font-size:21px;line-height:1.2}
+.top p{font-size:11px;line-height:1.3}
+.meta{margin-top:4px}
+.pill{padding:3px 8px;font-size:11px}
+.field{flex:none;height:290px;min-height:290px;max-height:290px;margin:2px 8px 0;border-radius:16px}
+.sentence-zone{top:8px;left:6px;right:6px;padding:7px 4px 6px;border-radius:12px}
+.verse-caption{margin-top:3px;font-size:10px}
+.field-label{top:79px;font-size:12px}
+.status{top:100px;min-height:26px;font-size:12px;line-height:1.3}
+.bow-wrap{bottom:33px;width:190px;height:147px}
+.power-panel{bottom:6px}
+.bow-hint{bottom:19px}
+.quiver-panel{padding:5px 9px 3px}
+.quiver-heading{margin-bottom:3px}
+.quiver-heading strong{font-size:13px}
+.quiver-heading small{font-size:10px}
+.quiver{gap:4px}
+.arrow-btn{height:59px;justify-content:center;border:1px solid #71958e60;border-radius:8px;background:#14394170}
+.arrow-btn svg{width:44px;height:56px;filter:none}
+.arrow-btn small{display:none}
+.arrow-btn.selected{border-color:#ffdc70;background:#34595a}
+.footer{padding:3px 9px 5px;gap:5px}
+.footer button{padding:6px 9px;font-size:11px;min-height:34px}
+.footer .note{font-size:10px}
+@media(min-height:700px){.field{height:325px;min-height:325px;max-height:325px}.arrow-btn{height:70px}.arrow-btn svg{height:64px}.top{padding-top:9px}}
+@media(max-height:550px){.field{height:277px;min-height:277px;max-height:277px}.bow-wrap{height:139px;width:180px;bottom:31px}.arrow-btn{height:54px}.arrow-btn svg{height:51px}.footer .note{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="eyebrow">說文解圖 · 第六種新玩法 · 正式版 V1.1</div><h1>🏹 古文神射手</h1><p>選箭上弦 → 按住箭身向下拉蓄力 → 左右瞄準空格 → 放手發射</p><div class="meta"><span class="pill" id="progress">填字進度 0 / 3</span><span class="mini">最低拉弓蓄力 <b>35%</b></span></div></header>
+<section class="field" id="field" aria-label="射箭遊戲場地">
+  <div class="sentence-zone"><div class="sentence-line" id="sentenceLine"></div><div class="verse-caption">《井底之蛙》原文節選 · 單行填字</div></div>
+  <div class="field-label" id="fieldLabel">請先從下方箭袋選擇一支<b>文字箭</b></div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="shot-layer" id="shotLayer"></div>
+  <div class="bow-wrap" id="bowWrap" role="slider" tabindex="0" aria-label="按住箭身向下拉弓，左右瞄準" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <svg class="bow-svg" viewBox="0 0 220 170" aria-hidden="true">
+      <g id="bowRig" transform="rotate(0 110 86)">
+        <path d="M35 58 Q110 10 185 58" fill="none" stroke="#4d2815" stroke-width="14" stroke-linecap="round"/>
+        <path d="M35 58 Q110 10 185 58" fill="none" stroke="#cc914c" stroke-width="8" stroke-linecap="round"/>
+        <path id="bowStringLeft" d="M35 58 L110 86" fill="none" stroke="#f0e7cb" stroke-width="2.7"/>
+        <path id="bowStringRight" d="M185 58 L110 86" fill="none" stroke="#f0e7cb" stroke-width="2.7"/>
+        <g id="arrowGroup" opacity=".25">
+          <g id="arrowTransform" transform="translate(0 0)">
+            <line id="arrowShaft" x1="110" y1="128" x2="110" y2="44" stroke="#e7c286" stroke-width="5" stroke-linecap="round"/>
+            <path id="arrowHead" d="M110 28 L99 49 L110 44 L121 49 Z" fill="#dfe4e4" stroke="#748383" stroke-width="1.2"/>
+            <path d="M110 128 L98 140 L104 121 Z" fill="#c97145"/>
+            <path d="M110 128 L122 140 L116 121 Z" fill="#c97145"/>
+            <circle cx="110" cy="86" r="15" fill="#143f48" stroke="#eac06b" stroke-width="2.3"/>
+            <text id="arrowText" x="110" y="92" text-anchor="middle" font-size="19" fill="#fff0a4" stroke="#0b2830" stroke-width="3" paint-order="stroke" font-weight="900">字</text>
+          </g>
+        </g>
+      </g>
+      <rect x="80" y="40" width="60" height="98" rx="22" class="touch-hit"/>
+    </svg>
+  </div>
+  <div class="bow-hint">弓與箭會一起轉向｜空格亮框表示已瞄準目標</div>
+  <div class="power-panel"><span>拉弓力度</span><div class="meter"><i id="powerBar"></i></div><span id="powerText">0%</span></div>
+</section>
+<div class="quiver-panel"><div class="quiver-heading"><strong>🏹 文字箭袋</strong><small>10 支文字箭｜3 支正解 + 7 支干擾</small></div><div class="quiver" id="quiver"></div></div>
+<footer class="footer"><button id="restart">↺ 重新測試</button><button id="sound">🔊 音效：開</button><div class="note">每題最高100分<br>第一章射箭挑戰</div></footer>
+</div>
+<div class="overlay" id="overlay"><div class="result"><h2>🎉 古文神射手通關！</h2><p>完成正確填字！</p><p>三個空格都射入了正確文字。完成這一題後即可返回原遊戲並累計分數。</p><button id="playAgain">繼續挑戰</button></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const LEVELS=[{"chapter": 1, "round": 1, "phrase": [{"c": "坎", "slot": 1}, {"c": "井", "slot": 2}, {"c": "之"}, {"c": "鼃", "slot": 3}], "words": ["坎", "井", "鼃", "池", "海", "魚", "鱉", "日", "月", "天"], "text": "坎井之鼃", "source": 1}, {"chapter": 1, "round": 2, "phrase": [{"c": "東", "slot": 1}, {"c": "海", "slot": 2}, {"c": "之"}, {"c": "鱉", "slot": 3}], "words": ["東", "海", "鱉", "西", "江", "蛙", "龜", "日", "月", "天"], "text": "東海之鱉", "source": 1}];
+const params=new URLSearchParams(location.search);
+const selectedLevel=LEVELS.find(x=>x.chapter===Number(params.get('chapter'))&&x.round===Number(params.get('round')))||LEVELS[0];
+const phrase=selectedLevel.phrase;
+// 每次開始新一輪都重新洗牌，不固定把正解放在前面。
+let words=[];
+const arrowOrderKey=`shuowen_well_frog_archery_positions_${selectedLevel.chapter}_${selectedLevel.round}`;
+function shuffleArrows(){
+  const base=[...selectedLevel.words];
+  const correct=new Set(selectedLevel.phrase.filter(p=>p.slot).map(p=>p.c));
+  let previous='';
+  try{previous=sessionStorage.getItem(arrowOrderKey)||''}catch(e){}
+  let next=base;
+  for(let attempt=0;attempt<100;attempt++){
+    next=[...base];
+    for(let i=next.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [next[i],next[j]]=[next[j],next[i]];
+    }
+    // 與上一局不同：三支正解箭的位置組合不完全相同。
+    const positions=next.map((w,i)=>correct.has(w)?i:-1).filter(i=>i>=0).join(',');
+    if(positions!==previous){
+      try{sessionStorage.setItem(arrowOrderKey,positions)}catch(e){}
+      words=next;
+      return;
+    }
+  }
+  words=next;
+}
+const REQUIRED=.35,MAX_PULL=125,AIM_THRESHOLD=.36;
+const blankEls=new Map();
+let filled=new Set(),used=new Set(),selected=null,drag=null,aim=null,inFlight=false,locked=false,soundOn=true,msgTimer=null,mistakes=0,reported=false;
+function sound(freq=440,dur=.11,type='sine'){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;const ctx=window._archeryAudio||(window._archeryAudio=new C());if(ctx.state==='suspended')ctx.resume();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.16,ctx.currentTime+.01);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+dur);osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+dur+.01)}catch(e){}}
+function status(msg,kind='',ms=0){clearTimeout(msgTimer);$('status').textContent=msg;$('status').className='status '+kind;if(ms)msgTimer=setTimeout(()=>{if(!drag)$('status').textContent=''},ms)}
+function renderPhrase(){const wrap=$('sentenceLine');wrap.replaceChildren();blankEls.clear();phrase.forEach(p=>{const e=document.createElement('span');e.className='char'+(p.slot?' blank':'');if(p.slot){e.dataset.slot=p.slot;e.innerHTML='<span class="num">□</span>';blankEls.set(p.slot,e)}else e.textContent=p.c;wrap.append(e)});fitLine()}
+function fitLine(){
+ const line=$('sentenceLine');if(!line)return;
+ let fs=20;line.style.fontSize=fs+'px';
+ for(const el of blankEls.values()){el.style.width='';el.style.height=''}
+ // 以實際每個子元素寬度總和檢查，不能只依靠 flex 容器的 scrollWidth。
+ const available=line.clientWidth-3;
+ while(fs>12){
+  const width=[...line.children].reduce((n,e)=>n+e.getBoundingClientRect().width,0);
+  if(width<=available)break;
+  fs-=.5;line.style.fontSize=fs+'px';
+  for(const el of blankEls.values()){el.style.width=Math.max(24,Math.round(fs*1.36))+'px';el.style.height=Math.max(30,Math.round(fs*1.65))+'px'}
+ }
+}
+function arrowSvg(w){return `<svg viewBox="0 0 34 128" aria-hidden="true"><line x1="17" y1="114" x2="17" y2="26" stroke="#edc994" stroke-width="4.5" stroke-linecap="round"/><path d="M17 8 L7 29 L17 24 L27 29 Z" fill="#e0e5e0" stroke="#7a8888" stroke-width="1.2"/><path d="M17 114 L6 124 L12 107 Z" fill="#cb7548"/><path d="M17 114 L28 124 L22 107 Z" fill="#cb7548"/><circle class="disc" cx="17" cy="60" r="13.5" fill="#143f48" stroke="#eac06b" stroke-width="2"/><circle class="ring" cx="17" cy="60" r="15.5" fill="none" stroke="transparent" stroke-width="0"/><text x="17" y="66" text-anchor="middle" font-size="18" fill="#fff2b0" stroke="#0b2830" stroke-width="3" paint-order="stroke" font-weight="900">${w}</text></svg>`}
+function pickerArrowSvg(w){return `<svg viewBox="0 0 48 62" aria-hidden="true"><path d="M24 3 L18 14 L24 11 L30 14 Z" fill="#e0e5e0" stroke="#7a8888"/><line x1="24" y1="14" x2="24" y2="57" stroke="#edc994" stroke-width="4" stroke-linecap="round"/><path d="M24 57 L16 61 L20 51 Z M24 57 L32 61 L28 51 Z" fill="#cb7548"/><circle class="disc" cx="24" cy="31" r="18" fill="#143f48" stroke="#eac06b" stroke-width="2"/><circle class="ring" cx="24" cy="31" r="20" fill="none" stroke="transparent"/><text x="24" y="39" text-anchor="middle" font-size="25" fill="#fff2b0" stroke="#0b2830" stroke-width="2" paint-order="stroke" font-weight="900">${w}</text></svg>`}
+function renderQuiver(){const q=$('quiver');q.replaceChildren();words.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='arrow-btn'+(selected===i?' selected':'')+(used.has(i)?' used':'');b.disabled=used.has(i);b.setAttribute('aria-label','選擇文字箭 '+w);b.innerHTML=pickerArrowSvg(w)+'<small>文字箭 '+(i+1)+'</small>';b.onclick=()=>selectArrow(i);q.append(b)})}
+function selectArrow(i){if(inFlight||locked||used.has(i))return;selected=i;drag=null;aim=null;resetDraw();$('arrowText').textContent=words[i];$('arrowGroup').setAttribute('opacity','1');$('fieldLabel').innerHTML='箭已上弦：<b>「'+words[i]+'」</b>｜按住箭身向下拉弓';renderQuiver();status('已選「'+words[i]+'」！拉開至少 35% 才能發射。','',1800);sound(580,.1,'triangle')}
+function fieldBox(){return $('field').getBoundingClientRect()}
+function coords(e){const box=fieldBox();return {x:e.clientX-box.left,y:e.clientY-box.top}}
+function launchOrigin(){const box=fieldBox(),bow=$('bowWrap').getBoundingClientRect();return {x:bow.left-box.left+bow.width*110/220,y:bow.top-box.top+bow.height*44/170}}
+function blankCenters(){const field=fieldBox();const arr=[];for(const [id,el] of blankEls){const r=el.getBoundingClientRect();arr.push({id,cx:r.left-field.left+r.width/2,cy:r.top-field.top+r.height/2})}return arr}
+function computeAim(e){const current=coords(e);const pullY=Math.max(0,current.y-drag.start.y);const strength=Math.max(0,Math.min(1,pullY/MAX_PULL));const rawAngle=Math.max(-0.72,Math.min(0.72,-(current.x-drag.start.x)/115));const origin=launchOrigin();const targets=blankCenters().filter(t=>!filled.has(t.id));
+  let slot=null,target=null,best=Infinity;for(const t of targets){const ang=Math.atan2(t.cx-origin.x,origin.y-t.cy);const diff=Math.abs(ang-rawAngle);if(diff<best){best=diff;slot=t.id;target=t}}
+  const lockedTarget=(target&&best<=AIM_THRESHOLD)?target:null;
+  let tx,ty,aimAngle=rawAngle;if(lockedTarget){tx=lockedTarget.cx;ty=lockedTarget.cy;aimAngle=Math.atan2(tx-origin.x,origin.y-ty)}else{ty=origin.y-175;tx=origin.x+Math.sin(rawAngle)*175}
+  return {strength,origin,slot:lockedTarget?slot:null,target:lockedTarget,angle:aimAngle,tx,ty};
+}
+function drawAim(a){aim=a;$('powerBar').style.width=Math.round(a.strength*100)+'%';$('powerText').textContent=Math.round(a.strength*100)+'%';$('bowWrap').setAttribute('aria-valuenow',Math.round(a.strength*100));const centerX=110+Math.sin(a.angle)*18;const pull=86+a.strength*48;
+  $('bowStringLeft').setAttribute('d',`M35 58 L${centerX} ${pull}`);$('bowStringRight').setAttribute('d',`M185 58 L${centerX} ${pull}`);
+  const translateY=a.strength*14;const rotate=a.angle*180/Math.PI;$('bowRig').setAttribute('transform',`rotate(${rotate} 110 86)`);$('arrowTransform').setAttribute('transform',`translate(${(centerX-110)*.32} ${translateY})`);
+  for(const [id,el] of blankEls)el.classList.toggle('aimed',id===a.slot);
+  if(a.strength<REQUIRED)status('拉弓 '+Math.round(a.strength*100)+'%｜至少需要 35%',''); else status(a.slot?`✓ 蓄力完成，已瞄準第 ${a.slot} 個空格！`:'✓ 可以發射｜請左右調整，對準空格！',a.slot?'good':'');
+}
+function resetDraw(){const wrap=$('bowWrap');wrap.classList.remove('dragging');$('powerBar').style.width='0%';$('powerText').textContent='0%';wrap.setAttribute('aria-valuenow','0');$('bowStringLeft').setAttribute('d','M35 58 L110 86');$('bowStringRight').setAttribute('d','M185 58 L110 86');$('bowRig').setAttribute('transform','rotate(0 110 86)');$('arrowTransform').setAttribute('transform','translate(0 0)');for(const el of blankEls.values())el.classList.remove('aimed')}
+function pointerDown(e){if(inFlight||locked)return;if(selected===null){status('請先點擊下方一支文字箭！','bad',1400);return}e.preventDefault();drag={pointer:e.pointerId,start:coords(e)};$('bowWrap').setPointerCapture(e.pointerId);$('bowWrap').classList.add('dragging');drawAim(computeAim(e))}
+function pointerMove(e){if(!drag||drag.pointer!==e.pointerId)return;e.preventDefault();drawAim(computeAim(e))}
+function pointerUp(e){if(!drag||drag.pointer!==e.pointerId)return;e.preventDefault();const a=computeAim(e);drag=null;resetDraw();if(a.strength<REQUIRED){status('拉弓不足 35%，沒有發射。再試一次！','bad',2100);sound(210,.14);return}fire(a)}
+function fire(a){
+  inFlight=true;
+  const w=words[selected],idx=selected;
+  const bow=$('bowWrap').getBoundingClientRect(),field=$('field').getBoundingClientRect();
+  // 讓「字」從弓弦中央出發，抵達空格中央；飛箭圖片的定位點也是字的中心。
+  const from={x:bow.left-field.left+bow.width/2,y:bow.top-field.top+bow.height*86/170};
+  const to={x:a.slot?a.target.cx:a.tx,y:a.slot?a.target.cy:a.ty};
+  const fly=document.createElement('div');
+  fly.className='flying-letter-arrow';
+  fly.style.cssText='position:absolute;left:0;top:0;width:34px;height:128px;transform-origin:17px 60px;will-change:transform;pointer-events:none;';
+  fly.innerHTML=arrowSvg(w);
+  const arrowImage=fly.querySelector('svg');
+  arrowImage.setAttribute('width','34');
+  arrowImage.setAttribute('height','128');
+  arrowImage.style.cssText='display:block;width:34px;height:128px;overflow:visible';
+  $('shotLayer').append(fly);
+  $('arrowGroup').setAttribute('opacity','.10');
+  sound(220,.16,'sawtooth');
+  // 保留足夠飛行時間，不能在射出時就直接填字。
+  const duration=540+(1-a.strength)*220;
+  const theta=Math.atan2(to.x-from.x,from.y-to.y)*180/Math.PI;
+  const start=performance.now();
+  function renderAt(x,y){fly.style.transform=`translate3d(${x-17}px,${y-60}px,0) rotate(${theta}deg)`}
+  renderAt(from.x,from.y);
+  function tick(now){
+    const p=Math.min(1,(now-start)/duration);
+    const u=1-Math.pow(1-p,1.6);
+    const x=from.x+(to.x-from.x)*u;
+    const y=from.y+(to.y-from.y)*u;
+    renderAt(x,y);
+    if(p<1){requestAnimationFrame(tick);return}
+    // 飛箭上的文字與空格中心重合時才更新答案，箭矢隨後消失。
+    resolveHit(a,w,idx);
+    fly.remove();
+  }
+  requestAnimationFrame(tick);
+}
+
+function resolveHit(a,w,idx){const id=a.slot;const expected=phrase.find(p=>p.slot===id)?.c;if(id&&w===expected){filled.add(id);used.add(idx);const el=blankEls.get(id);el.textContent=w;el.classList.add('filled');sound(850,.12);setTimeout(()=>sound(1140,.15),100);status(`🎯 命中！「${w}」成功填入第 ${id} 格。`,'good',2100)}else{mistakes++;sound(170,.22,'triangle');if(id){blankEls.get(id).classList.add('wrong');setTimeout(()=>blankEls.get(id)?.classList.remove('wrong'),400);status(`文字不符合第 ${id} 格！箭矢返回箭袋，可重新選擇。`,'bad',2600)}else{status('射偏了！目前沒有對準任何空格，箭矢保留可再射。','bad',2600)}}selected=null;aim=null;inFlight=false;$('arrowGroup').setAttribute('opacity','.25');$('fieldLabel').innerHTML='請先從下方箭袋選擇一支<b>文字箭</b>';$('progress').textContent='填字進度 '+filled.size+' / '+blankEls.size;renderQuiver();if(filled.size===blankEls.size){locked=true;status('🎉 三個字全數命中，古文填寫完成！','good');setTimeout(()=>$('overlay').classList.add('show'),650)}}
+function reset(){if(selected!==null||filled.size>0||mistakes>0)mistakes++;shuffleArrows();filled=new Set();used=new Set();selected=null;drag=null;aim=null;locked=false;inFlight=false;$('shotLayer').replaceChildren();$('overlay').classList.remove('show');$('arrowGroup').setAttribute('opacity','.25');$('fieldLabel').innerHTML='請先從下方箭袋選擇一支<b>文字箭</b>';$('progress').textContent='填字進度 0 / 3';renderPhrase();renderQuiver();resetDraw();status('選箭後開始拉弓瞄準！','',1800)}
+$('bowWrap').addEventListener('pointerdown',pointerDown);$('bowWrap').addEventListener('pointermove',pointerMove);$('bowWrap').addEventListener('pointerup',pointerUp);$('bowWrap').addEventListener('pointercancel',()=>{drag=null;resetDraw()});$('restart').onclick=reset;$('playAgain').onclick=()=>{if(reported)return;reported=true;window.parent.postMessage({type:'shuowen-archery-complete',chapter:selectedLevel.chapter,round:selectedLevel.round,mistakes,run:Number(params.get("run"))},location.origin==='null'?'*':location.origin)};$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=(soundOn?'🔊':'🔇')+' 音效：'+(soundOn?'開':'關')};window.addEventListener('resize',()=>{fitLine();if(drag){drag=null;resetDraw()}});document.querySelector('.eyebrow').textContent='說文解圖 · '+['第一章','第二章'][selectedLevel.chapter-1]+' · 射箭第 '+selectedLevel.round+' / 2 題';document.querySelector('.result p').textContent=selectedLevel.text;reset();
+</script>
+</body>
+</html>
+
+
